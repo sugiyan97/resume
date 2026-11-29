@@ -340,7 +340,7 @@ AWS 上でのデータ可視化に伴う設計・開発全般。
   - node とライブラリのバージョンアップ対応
   - ESLint のルール整備
   - FlatConfig への移行
-  - go ライブラリのアーカイブに伴う移行（`goccy/go-json`, `github.com/pkg/errors` 等）
+  - go ライブラリのアーカイブに伴う移行（`goccy/go-json`, `github.com/pkg/errors` 等）。
 :::
 
 :::details 2023/11〜2025/07 社内ナレッジ参照の AI チャットアプリ開発（業務委託： 副業）{close}
