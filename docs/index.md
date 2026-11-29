@@ -214,7 +214,7 @@ AWS Glue, Step Functions, Athena, Amazon Quick（DWH/ETL・可視化）
   - Terraform による dev 環境一式と GitHub Actions の CI/CD（OIDC、最小権限）
   - Google Workspace SAML SSO の認証設計、同時操作対策（ロックと DB 制約）を含む実装骨格
   - 本番反映経路の固定（レビュー済みの成果物のみ反映、 Terraform の plan/apply 分離と SHA-256 検証、適用済みマイグレーションの書き換え検知）
-  - セキュリティ・サプライチェーン対策（CSP の段階的な強制、 CSRF 対策、 PII をログに出さない allowlist、依存の公開後 3 日 cooldown、 gitleaks・zizmor・Trivy による静的検査）
+  - セキュリティ・サプライチェイン対策（CSP の段階的な強制、 CSRF 対策、 PII をログに出さない allowlist、依存の公開後 3 日 cooldown、 gitleaks・zizmor・Trivy による静的検査）
 - **その他：**
   - コーディング規約・脆弱性/コードレビュー体制（claude-review, security-scan）の整備
   - リファクタ・バグの Issue 化による課題管理の整理
