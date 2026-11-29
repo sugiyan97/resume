@@ -128,7 +128,7 @@ AWS Glue, Step Functions, Athena, Amazon Quick（DWH/ETL・可視化）
 
 ## 📋 職務経歴（概要）
 
-### 2026/04〜現在 | LLM 連携・業務基盤開発による不動産管理業務の効率化（業務委託）
+### 2026/04〜2026/10 | LLM 連携・業務基盤開発による不動産管理業務の効率化（業務委託）
 
 **役割**: Tech Lead/Engineer
 
@@ -137,7 +137,7 @@ AWS Glue, Step Functions, Athena, Amazon Quick（DWH/ETL・可視化）
 - **賃貸入居審査の AI 自動化**（審査書類の LLM 構造化抽出 → Kintone 連携 → AI スコアリング）をテックリードとして開発
 - **多層のハルシネーション対策**（決定論的ガード・会計恒等式による検算・self-consistency）と **E2E 検証基盤**で先方 UAT 指摘を是正
 - **自前の管理画面と自動連携を廃止し Kintone に一本化**、攻撃面と運用コストを削減
-- **請求〜入金消込の業務基盤**を要件定義・設計から dev 環境構築（Terraform, GitHub Actions）まで担当
+- **請求〜入金消込の業務基盤**を要件定義・設計から dev 環境構築（Terraform, GitHub Actions）、本番リリースに向けたセキュリティ・デプロイ統制まで担当
 - **レビュー体制・CI/CD 基盤**と **Claude Code のテンプレート・Skills** を整備し、社内の開発効率化を推進
 
 **主要技術**: Python（FastAPI）, TypeScript（Hono, React）, AWS（ECS/Fargate, Lambda, SQS, SES, RDS, Cognito）, Terraform, Kintone, Claude API, OpenAI API, Claude Code
@@ -182,11 +182,11 @@ AWS Glue, Step Functions, Athena, Amazon Quick（DWH/ETL・可視化）
 
 ## 📋 職務経歴詳細
 
-:::details 2026/04〜現在 不動産管理効率化に向けた LLM 連携・業務基盤開発（業務委託）{open}
+:::details 2026/04〜2026/10 不動産管理効率化に向けた LLM 連携・業務基盤開発（業務委託）{open}
 
 **概要**
 - 賃貸入居審査の AI 自動化（審査書類の自動取込・LLM 構造化抽出、 AI 審査スコアリング・判定、 Kintone 連携）の開発・運用
-- 請求〜入金消込の業務自動化・データ管理基盤の要件定義・設計・環境構築
+- 請求〜入金消込の業務自動化・データ管理基盤の要件定義・設計・環境構築・本番リリース準備
 - テックリードとしてレビュー体制・CI/CD 基盤の構築を主導
 - UAT レクチャーから先方 UAT 結果の調査・修正まで対応
 
@@ -196,8 +196,8 @@ AWS Glue, Step Functions, Athena, Amazon Quick（DWH/ETL・可視化）
   - 複数案件・複数アプリの開発・保守
 - **使用技術：**
   - Python（FastAPI）, TypeScript（Hono, React, Vite, TanStack）
-  - AWS（ECR, ECS, Fargate, Lambda, API Gateway, SQS, SES, Secrets Manager, EventBridge, RDS（PostgreSQL）, S3, CloudFront, Cognito, KMS, SSM）
-  - Terraform, AWS SAM, GitHub Actions, Kintone, Claude API, OpenAI API, Claude Code
+  - AWS（ECR, ECS, Fargate, Lambda, API Gateway, SQS, SES, Secrets Manager, EventBridge, RDS（PostgreSQL）, S3, CloudFront, Cognito, KMS, SSM, CloudTrail）
+  - Terraform, AWS SAM, GitHub Actions, gitleaks, zizmor, Trivy, Kintone, Claude API, OpenAI API, Claude Code
 - **役割：**
   - テックリード&エンジニア
 - **賃貸入居審査の AI 自動化：**
@@ -213,6 +213,8 @@ AWS Glue, Step Functions, Athena, Amazon Quick（DWH/ETL・可視化）
   - アーキテクチャ選定・インフラ構成設計（単一 Web アプリ＋最小構成 DB、 CSV 連携を原則）
   - Terraform による dev 環境一式と GitHub Actions の CI/CD（OIDC、最小権限）
   - Google Workspace SAML SSO の認証設計、同時操作対策（ロックと DB 制約）を含む実装骨格
+  - 本番反映経路の固定（レビュー済みの成果物のみ反映、 Terraform の plan/apply 分離と SHA-256 検証、適用済みマイグレーションの書き換え検知）
+  - セキュリティ・サプライチェーン対策（CSP の段階的な強制、 CSRF 対策、 PII をログに出さない allowlist、依存の公開後 3 日 cooldown、 gitleaks・zizmor・Trivy による静的検査）
 - **その他：**
   - コーディング規約・脆弱性/コードレビュー体制（claude-review, security-scan）の整備
   - リファクタ・バグの Issue 化による課題管理の整理
