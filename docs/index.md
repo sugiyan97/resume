@@ -182,45 +182,32 @@ AWS Glue, Step Functions, Athena, Amazon Quick（DWH/ETL・可視化）
 
 ## 📋 職務経歴詳細
 
-:::details 2026/04〜2026/10 不動産管理効率化に向けた LLM 連携・業務基盤開発（業務委託）{open}
+:::details 2026/10〜現在 全社生成 AI 推進プロジェクトにおける事務プロセス自動化の AI 活用推進（業務委託）{open}
 
 **概要**
-- 賃貸入居審査の AI 自動化（審査書類の自動取込・LLM 構造化抽出、 AI 審査スコアリング・判定、 Kintone 連携）の開発・運用
-- 請求〜入金消込の業務自動化・データ管理基盤の要件定義・設計・環境構築・本番リリース準備
-- テックリードとしてレビュー体制・CI/CD 基盤の構築を主導
-- UAT レクチャーから先方 UAT 結果の調査・修正まで対応
+- 製造業グループの全社生成 AI 推進プロジェクトで、事務プロセス自動化（受発注・審査・督促ワークフローと属人化解消）領域を担当
+- 現場公募のテーマをアジャイルチームで並行推進し、 Copilot／Power Platform による業務自動化を実装・伴走
+- PMO としてテーマ整理・ヒアリング・優先度付けを主導
 
-顧客ごとの作業効率化における開発支援全般。
+Microsoft 365／Copilot を前提にした業務自動化の推進・実装全般。
 
 - **プロジェクト規模：**
-  - 複数案件・複数アプリの開発・保守
+  - 複数グループのアジャイルチームを並行推進
 - **使用技術：**
-  - Python（FastAPI）, TypeScript（Hono, React, Vite, TanStack）
-  - AWS（ECR, ECS, Fargate, Lambda, API Gateway, SQS, SES, Secrets Manager, EventBridge, RDS（PostgreSQL）, S3, CloudFront, Cognito, KMS, SSM, CloudTrail）
-  - Terraform, AWS SAM, GitHub Actions, gitleaks, zizmor, Trivy, Kintone, Claude API, OpenAI API, Claude Code
+  - Microsoft 365 Copilot, Copilot Studio（エージェントフロー）
+  - Power Platform（Power Automate, Power Apps, Power Automate Desktop）
+  - SharePoint（Lists）, Teams, Box
 - **役割：**
-  - テックリード&エンジニア
-- **賃貸入居審査の AI 自動化：**
-  - 審査書類（申込書・登記簿・決算書・本人確認・収入証明 等）の LLM 構造化抽出パイプライン（ECS/Fargate, Claude Vision/Text）
-  - 多層のハルシネーション対策（スキーマへのセクションアンカーで誤抽出率 60％ から 0％、決定論的な後処理ガード、会計恒等式による検算、self-consistency、値は書き換えず要確認通知）
-  - 決算書抽出の効率化で LLM 呼び出しを 177→62 回に削減、処理ロックと冪等キーの見直しで通知まで約 600 秒→81 秒
-  - 自前の管理画面・Cognito・自動連携を廃止し Kintone カスタマイズに一本化、公開面を API のみに縮小
-  - 審査エンジンのスコアリング是正、 Web 検索による妥当性確認の非同期化（SQS＋Worker Lambda）、審査所見レポート（docx）
-  - E2E 自動化システム開発（PII を含まない期待値骨格と正解ラベルの分離、揺れ階層別の一致率、書類種別別レポート）、テストカバレッジ向上
-  - 通知基盤（SES＋SQS、 DLQ、宛先 allowlist）、 Secrets Manager の用途別統合、 PII ログ漏洩の静的チェック
-- **業務自動化・データ管理基盤：**
-  - 要件定義書（ToBe 業務フロー、機能要件、外部インタフェース 等）・基本設計書・詳細設計書（API/DB）の執筆
-  - アーキテクチャ選定・インフラ構成設計（単一 Web アプリ＋最小構成 DB、 CSV 連携を原則）
-  - Terraform による dev 環境一式と GitHub Actions の CI/CD（OIDC、最小権限）
-  - Google Workspace SAML SSO の認証設計、同時操作対策（ロックと DB 制約）を含む実装骨格
-  - 本番反映経路の固定（レビュー済みの成果物のみ反映、 Terraform の plan/apply 分離と SHA-256 検証、適用済みマイグレーションの書き換え検知）
-  - セキュリティ・サプライチェイン対策（CSP の段階的な強制、 CSRF 対策、 PII をログに出さない allowlist、依存の公開後 3 日 cooldown、 gitleaks・zizmor・Trivy による静的検査）
-- **その他：**
-  - コーディング規約・脆弱性/コードレビュー体制（claude-review, security-scan）の整備
-  - リファクタ・バグの Issue 化による課題管理の整理
-  - Issue からサブ Issue を生成する Skills 等、社内効率化スキルの作成
-  - 社内効率化に向けた CI/CD テンプレートの用意
-  - 社内効率化に向けた Claude Code テンプレートの用意
+  - PMO&エンジニア
+- **PMO：**
+  - 受領情報からのテーマ整理と、進め方（M365 標準機能による DX／AI エージェントによる AX）の提案
+  - 複数グループへの初回ヒアリング（アジェンダ・ヒアリング項目・事前質問票の作成）と、グループごとの進め方の決定（伴走型／提案・実装型）
+  - ヒアリング結果からテーマの優先度一覧を作成し、グループ別の定例を運用
+- **Dev（実装伴走）：**
+  - 伴走型のグループ向けに事前学習コンテンツ（生成 AI・エージェント入門、練習用チェックリスト）を作成
+  - 書類の事前チェックの確認観点表を作成
+  - 公的な検索サービスから許可情報を自動取得する仕組みの検証設計（Copilot Studio, エージェントフロー, SharePoint）
+  - M365 を前提にしたアーキテクチャ設計（データ・ファイル・通知・AI 連携の選定方針、テーマ別の構成案、 Excel 脱却の段階設計）。
 :::
 
 :::details 2025/11〜現在 AWS 上でデータ可視化・インフラ構築・推進（業務委託： 副業）{open}
@@ -287,6 +274,47 @@ AWS 上でのデータ可視化に伴う設計・開発全般。
 - **その他：**
   - 可視化に伴う推奨提案
   - 会社全体で利用できるデータ基盤を作成できるように構想を設計
+:::
+
+:::details 2026/04〜2026/10 不動産管理効率化に向けた LLM 連携・業務基盤開発（業務委託）{close}
+
+**概要**
+- 賃貸入居審査の AI 自動化（審査書類の自動取込・LLM 構造化抽出、 AI 審査スコアリング・判定、 Kintone 連携）の開発・運用
+- 請求〜入金消込の業務自動化・データ管理基盤の要件定義・設計・環境構築・本番リリース準備
+- テックリードとしてレビュー体制・CI/CD 基盤の構築を主導
+- UAT レクチャーから先方 UAT 結果の調査・修正まで対応
+
+顧客ごとの作業効率化における開発支援全般。
+
+- **プロジェクト規模：**
+  - 複数案件・複数アプリの開発・保守
+- **使用技術：**
+  - Python（FastAPI）, TypeScript（Hono, React, Vite, TanStack）
+  - AWS（ECR, ECS, Fargate, Lambda, API Gateway, SQS, SES, Secrets Manager, EventBridge, RDS（PostgreSQL）, S3, CloudFront, Cognito, KMS, SSM, CloudTrail）
+  - Terraform, AWS SAM, GitHub Actions, gitleaks, zizmor, Trivy, Kintone, Claude API, OpenAI API, Claude Code
+- **役割：**
+  - テックリード&エンジニア
+- **賃貸入居審査の AI 自動化：**
+  - 審査書類（申込書・登記簿・決算書・本人確認・収入証明 等）の LLM 構造化抽出パイプライン（ECS/Fargate, Claude Vision/Text）
+  - 多層のハルシネーション対策（スキーマへのセクションアンカーで誤抽出率 60％ から 0％、決定論的な後処理ガード、会計恒等式による検算、self-consistency、値は書き換えず要確認通知）
+  - 決算書抽出の効率化で LLM 呼び出しを 177→62 回に削減、処理ロックと冪等キーの見直しで通知まで約 600 秒→81 秒
+  - 自前の管理画面・Cognito・自動連携を廃止し Kintone カスタマイズに一本化、公開面を API のみに縮小
+  - 審査エンジンのスコアリング是正、 Web 検索による妥当性確認の非同期化（SQS＋Worker Lambda）、審査所見レポート（docx）
+  - E2E 自動化システム開発（PII を含まない期待値骨格と正解ラベルの分離、揺れ階層別の一致率、書類種別別レポート）、テストカバレッジ向上
+  - 通知基盤（SES＋SQS、 DLQ、宛先 allowlist）、 Secrets Manager の用途別統合、 PII ログ漏洩の静的チェック
+- **業務自動化・データ管理基盤：**
+  - 要件定義書（ToBe 業務フロー、機能要件、外部インタフェース 等）・基本設計書・詳細設計書（API/DB）の執筆
+  - アーキテクチャ選定・インフラ構成設計（単一 Web アプリ＋最小構成 DB、 CSV 連携を原則）
+  - Terraform による dev 環境一式と GitHub Actions の CI/CD（OIDC、最小権限）
+  - Google Workspace SAML SSO の認証設計、同時操作対策（ロックと DB 制約）を含む実装骨格
+  - 本番反映経路の固定（レビュー済みの成果物のみ反映、 Terraform の plan/apply 分離と SHA-256 検証、適用済みマイグレーションの書き換え検知）
+  - セキュリティ・サプライチェイン対策（CSP の段階的な強制、 CSRF 対策、 PII をログに出さない allowlist、依存の公開後 3 日 cooldown、 gitleaks・zizmor・Trivy による静的検査）
+- **その他：**
+  - コーディング規約・脆弱性/コードレビュー体制（claude-review, security-scan）の整備
+  - リファクタ・バグの Issue 化による課題管理の整理
+  - Issue からサブ Issue を生成する Skills 等、社内効率化スキルの作成
+  - 社内効率化に向けた CI/CD テンプレートの用意
+  - 社内効率化に向けた Claude Code テンプレートの用意
 :::
 
 :::details 2022/04〜2026/03 コンシューマーゲームのサーバサイド開発全般（業務委託）{close}
