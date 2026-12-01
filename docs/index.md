@@ -217,15 +217,25 @@ Microsoft 365／Copilot を前提にした業務自動化の推進・実装全�
 - Amazon Quick のトピックでのデータ可視化対応（データ設計、 DWH/ETL 構築、 可視化構築）
 - Amazon Quick（QuickSight）でのダッシュボード作成のための設計・インフラ構築
 - SaaS 等の社内データを利用するためのデータ基盤の設計・構築
+- 社内 RAG チャットボットの構築・本番リリース・運用改善
+- 法務案件の進捗可視化ダッシュボード PoC の設計・構築
 
 AWS 上でのデータ可視化に伴う設計・開発全般。  
 
 - **プロジェクト規模：**
   - 3 人チームでのアジャイル開発
 - **使用技術：**
-  - Python（FastAPI）, TypeScript（React, Next.js）
-  - AWS（S3, S3 Vectors, KMS, Glue, Step Functions, Athena, Quick, Lambda, SAM, Bedrock, Bedrock Knowledge Base, Bedrock Guardrails, DynamoDB, Cognito（SAML 連携）, API Gateway, CloudFront, EventBridge, CloudWatch, Secrets Manager, SSM）
-  - Terraform
+  - データ可視化基盤
+    - AWS（S3, KMS, Glue, Step Functions, Athena, Quick, EventBridge, Bedrock, SAM）
+    - Python
+  - 社内チャットボット
+    - AWS（Lambda, API Gateway, DynamoDB, Cognito（SAML 連携）, Bedrock, Bedrock Knowledge Base, S3 Vectors, Bedrock Guardrails, CloudFront, EventBridge, CloudWatch, SNS, KMS）
+    - Python, TypeScript（Next.js）
+  - 法務ダッシュボード PoC
+    - AWS（API Gateway, Lambda, DynamoDB, EventBridge Scheduler, SSM, Secrets Manager, S3, CloudFront, Cognito）
+    - Python（FastAPI）, TypeScript（React, Vite, TanStack）
+  - 共通
+    - Terraform, GitHub（Dependabot）
 - **役割：**
   - Amazon Quick のトピックでの AI による回答精度改善
     - メタ情報の拡充(Friendly name, Synonyms, Details)
@@ -266,11 +276,15 @@ AWS 上でのデータ可視化に伴う設計・開発全般。
     - ポータルからの SAML ログイン連携（先方と SAML 送信仕様を選定、 ログインボタン追加）
     - セッション削除を物理削除＋S3 アーカイブ方式に見直し
     - Terraform による本番環境構築・本番リリース
-    - 運用者向けダッシュボード（低評価・ナレッジ未対応の回答分析）の PoC
+    - 運用者向けダッシュボード（低評価・ナレッジ未対応の回答分析）を本体と別の認証・API で構築し、本番リリース
+    - 本番稼働中のチャットボットへの新カテゴリ（人事制度 FAQ）追加を、専用のナレッジベース・Guardrail・Lambda で分離して開発・検証
+    - Dependabot の定期取り込みと推移的依存の固定による依存ライブラリの脆弱性対応
   - 法務案件の進捗可視化ダッシュボード PoC
     - Backlog の課題・状態遷移から進捗・停滞・回答期限を算出する同期バッチと API を設計・実装（Lambda, API Gateway, DynamoDB, EventBridge Scheduler）
     - ポート＆アダプタ構成でローカル完結の PoC を先行し、 Terraform で dev 環境へ展開
     - React（TanStack, Vite）のフロントを S3＋CloudFront で配信
+    - 先方の業務フロー変更（ステータス見直し）に追随し、状態ベースで担当の番・SLA・リードタイムを判定
+    - 課題本文を保存せず判定に必要な情報だけを同期する設計、 Cognito による招待制ログインへの切替
 - **その他：**
   - 可視化に伴う推奨提案
   - 会社全体で利用できるデータ基盤を作成できるように構想を設計
