@@ -1410,12 +1410,17 @@ character-reference-invalid@^1.0.0:
   resolved "https://registry.yarnpkg.com/character-reference-invalid/-/character-reference-invalid-1.1.4.tgz#083329cda0eae272ab3dbbf37e9a382c13af1560"
   integrity sha512-mKKUkUbhPpQlCOfIuZkvSEgktjPFIsZKRRbC6KWVEMvlzblj3i3asQv5ODsrwt0N3pHAEvjP8KTQPHkp0+6jOg==
 
-check-ends-with-period@^3.0.1, check-ends-with-period@^3.0.2:
+check-ends-with-period@^3.0.2:
   version "3.0.2"
   resolved "https://registry.yarnpkg.com/check-ends-with-period/-/check-ends-with-period-3.0.2.tgz#cdebda104ce81da70cf777e6c9a15b8524e37d7f"
   integrity sha512-/Bw+avucqqZ7PjKCVDod1QDGyZjo7Ht2701pdgcpTXzK5jI73/OUh3VR+m18jNUoJx5DSOUv0AxELZF7FYtcDA==
   dependencies:
     emoji-regex "^10.1.0"
+
+check-ends-with-period@^4.0.0:
+  version "4.0.0"
+  resolved "https://registry.yarnpkg.com/check-ends-with-period/-/check-ends-with-period-4.0.0.tgz#906bc7aa120675ecd06d714bab2d2ed585ffcd00"
+  integrity sha512-pzXVf/wcdJ5kRKUKtA++YkEYFmC5TWMvvjlwHFKo7jQ4kEwpA/Cpxe8iNZYUXBybIsy1vtWQ5Ztvfag2F+/8Tg==
 
 chokidar@^3.5.2:
   version "3.6.0"
@@ -4165,12 +4170,12 @@ textlint-rule-no-zero-width-spaces@^1.0.2:
   resolved "https://registry.yarnpkg.com/textlint-rule-no-zero-width-spaces/-/textlint-rule-no-zero-width-spaces-1.0.2.tgz#9d32a5ef8874e45b3c2ab0eff19a61f6aac14b99"
   integrity sha512-COHfv3SP9DfsjdNrbHQxqzalB5viq5C7KwovGJ7c7kUFw2FMCOh2ajxn37Sgr45X239ebax4sEi2AC5vFR2uhw==
 
-textlint-rule-period-in-list-item@^1.0.1:
-  version "1.0.1"
-  resolved "https://registry.yarnpkg.com/textlint-rule-period-in-list-item/-/textlint-rule-period-in-list-item-1.0.1.tgz#4439b70377206ee976449bf2c8c3d670861c49f5"
-  integrity sha512-dNPa4WzePcgsz8A+CxFGQgKNZCEvjjwMCu3DFcpYB4eKuhcSISEiS/mvEO42oGAALJluYdYVZxN3yMD6XzkLBA==
+textlint-rule-period-in-list-item@^2.0.0:
+  version "2.0.0"
+  resolved "https://registry.yarnpkg.com/textlint-rule-period-in-list-item/-/textlint-rule-period-in-list-item-2.0.0.tgz#a85188df3abeeacdda797d7dbed4069cb769c26a"
+  integrity sha512-dnA6LMym/FhdfGYB8E/HRxrov4izE2AfsVGt+/SEfDTvpVpwsivGlcq/3AH83fUdA4feI2Eq74/J3hdHQkW2EA==
   dependencies:
-    check-ends-with-period "^3.0.1"
+    check-ends-with-period "^4.0.0"
 
 textlint-rule-preset-ja-spacing@^3.1.0:
   version "3.1.0"
